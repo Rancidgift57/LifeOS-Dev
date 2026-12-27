@@ -463,7 +463,7 @@ Questions, ideas or bug reports:
 
 Please don't include passwords, tokens, API keys or private data.
 
-## Thank you
+
 
 <img width="855" height="417" alt="image" src="https://github.com/user-attachments/assets/060e2fec-b429-4a25-a1c2-424fa8139946" />
 
