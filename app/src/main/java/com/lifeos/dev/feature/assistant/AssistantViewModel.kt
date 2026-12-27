@@ -54,7 +54,7 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val reply = try {
                 val command = parseCommand(text)
-                pending = if (command == Command.Unknown) text.trim() else null
+                pending = if (command == Command.Unknown && !CommandExecutor.awaitingAnswer) text.trim() else null
                 executor.execute(command, text.trim())
             } catch (e: SQLiteException) {
                 "The database operation failed."

@@ -1,6 +1,8 @@
 package com.lifeos.dev.feature.assistant
 
 import com.lifeos.dev.integrations.music.MusicAction
+import com.lifeos.dev.integrations.tv.TvCommand
+import com.lifeos.dev.integrations.tv.tvCommand
 
 sealed interface Command {
     data class CreateNote(val title: String) : Command
@@ -16,6 +18,8 @@ sealed interface Command {
     data class SearchMusic(val query: String) : Command
     data class MusicControl(val action: MusicAction) : Command
     data class Volume(val up: Boolean) : Command
+    data class Tv(val command: TvCommand) : Command
+    data object ConfirmTvOff : Command
     data object Unknown : Command
 }
 
@@ -24,6 +28,9 @@ private fun match(pattern: String, text: String) =
 
 fun parseCommand(input: String): Command {
     val text = input.trim().trimEnd('.', '!', '?').replace(Regex("\\s+"), " ")
+
+    tvCommand(text)?.let { return Command.Tv(it) }
+    if (match("turn off (?:the |my )?(?:tv|television)", text) != null) return Command.ConfirmTvOff
 
     match("remind me to (.+) in (\\d{1,4}|a|an|one) (minute|hour)s?", text)?.let {
         val amount = it[2].toLongOrNull() ?: 1

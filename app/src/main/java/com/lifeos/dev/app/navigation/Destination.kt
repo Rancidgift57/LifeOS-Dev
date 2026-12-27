@@ -8,6 +8,7 @@ enum class Destination(val route: String, val title: String) {
     KNOWLEDGE("knowledge", "Knowledge"),
     ASSISTANT("assistant", "Assistant"),
     MUSIC("music", "Music"),
+    TV("tv", "TV remote"),
     DEVOPS("devops", "DevOps"),
     AUTOMATION("automation", "Automation"),
     MONITORING("monitoring", "Service health"),

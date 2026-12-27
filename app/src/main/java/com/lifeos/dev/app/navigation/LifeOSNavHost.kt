@@ -29,6 +29,7 @@ import com.lifeos.dev.feature.notes.NotesScreen
 import com.lifeos.dev.feature.reminders.RemindersScreen
 import com.lifeos.dev.feature.settings.SettingsScreen
 import com.lifeos.dev.feature.tasks.TasksScreen
+import com.lifeos.dev.feature.tv.TvScreen
 
 private const val EDITOR_ROUTE = "notes/edit?id={id}"
 
@@ -91,6 +92,8 @@ fun LifeOSNavHost() {
                         MonitoringScreen()
                     } else if (destination == Destination.MUSIC) {
                         MusicScreen()
+                    } else if (destination == Destination.TV) {
+                        TvScreen()
                     } else {
                         EmptyState("${destination.title} is not built yet.")
                     }

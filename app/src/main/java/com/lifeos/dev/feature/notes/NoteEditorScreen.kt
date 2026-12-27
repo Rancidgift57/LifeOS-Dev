@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.lifeos.dev.core.common.EmptyState
@@ -30,6 +31,7 @@ import com.lifeos.dev.core.common.EmptyState
 fun NoteEditorScreen(id: String?, onDone: () -> Unit) {
     val viewModel: NoteEditorViewModel = viewModel(factory = NoteEditorViewModel.factory(id))
     val draft = viewModel.draft
+    val context = LocalContext.current
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
 
@@ -64,6 +66,7 @@ fun NoteEditorScreen(id: String?, onDone: () -> Unit) {
             Text("Save")
         }
         if (id != null) {
+            Attachments(id)
             TextButton(onClick = { confirmDelete = true }, enabled = !viewModel.busy) { Text("Delete note") }
         }
     }
@@ -71,6 +74,7 @@ fun NoteEditorScreen(id: String?, onDone: () -> Unit) {
     if (confirmDelete) {
         Confirm("Delete this note permanently?", "Delete", { confirmDelete = false }) {
             confirmDelete = false
+            id?.let { attachmentFolder(context, it).deleteRecursively() }
             viewModel.delete()
         }
     }

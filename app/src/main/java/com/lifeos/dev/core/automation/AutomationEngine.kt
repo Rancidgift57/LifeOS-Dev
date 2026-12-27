@@ -8,6 +8,8 @@ import android.database.sqlite.SQLiteException
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.lifeos.dev.core.database.AppDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class AutomationEngine(private val context: Context) {
     private val dao = AppDatabase.get(context).automationDao()
@@ -17,7 +19,10 @@ class AutomationEngine(private val context: Context) {
         dao.observePendingCount().collect {
             dao.pending().forEach { event ->
                 try {
-                    dao.process(event, System.currentTimeMillis()).forEach(::notify)
+                    val goIds = withContext(Dispatchers.IO) {
+                        goMatches(context, dao.enabledRules(), event.type, event.subject)
+                    }
+                    dao.process(event, System.currentTimeMillis(), goIds).forEach(::notify)
                 } catch (e: SQLiteException) {
                     dao.markFailure(event.id)
                 }

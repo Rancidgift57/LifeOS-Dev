@@ -57,11 +57,11 @@ interface AutomationDao {
 
     /** Actions and completion commit together, so an event cannot create a task twice. */
     @Transaction
-    suspend fun process(event: EventEntity, now: Long): List<String> {
+    suspend fun process(event: EventEntity, now: Long, goIds: Set<String>?): List<String> {
         if (status(event.id) != "PENDING") return emptyList()
         val notices = mutableListOf<String>()
         var count = 0
-        enabledRules().filter { matches(it, event.type, event.subject) }.forEach { rule ->
+        enabledRules().filter { goIds?.contains(it.id) ?: matches(it, event.type, event.subject) }.forEach { rule ->
             if (rule.action == Action.CREATE_TASK.name) {
                 // The "automation" category does not raise events, which prevents loops
                 insertTask(
@@ -76,7 +76,7 @@ interface AutomationDao {
             saveRule(rule.copy(lastRunAt = now))
             count++
         }
-        markDone(event.id, "$count rule(s) ran")
+        markDone(event.id, "$count rule(s) ran" + if (goIds != null) " (Go)" else "")
         return notices
     }
 }

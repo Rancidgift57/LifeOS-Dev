@@ -149,7 +149,7 @@ class WakeWordService : Service(), RecognitionListener {
             } catch (e: SecurityException) {
                 "A permission is missing."
             }
-            say(reply.take(300), "reply")
+            say(reply.take(300), if (CommandExecutor.awaitingAnswer) "wake" else "reply")
         }
     }
 

@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.lifeos.dev.core.backup.BackupCrypto
 import com.lifeos.dev.core.backup.exportData
+import com.lifeos.dev.core.backup.mergeData
 import com.lifeos.dev.core.backup.restoreData
 import java.io.IOException
 import java.security.GeneralSecurityException
@@ -104,5 +105,9 @@ fun BackupSection() {
                 "Restore complete."
             }
         }) { Text("Replace all current data with this backup") }
+        OutlinedButton(enabled = !busy, onClick = {
+            pending = null
+            work { mergeData(context, backup) }
+        }) { Text("Merge into current data") }
     }
 }
